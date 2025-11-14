@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - Notification Service</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f4f9; color: #333; }
+        .container { max-width: 1000px; margin: 20px auto; padding: 20px; background-color: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2 { color: #444; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .status { padding: 5px 10px; border-radius: 5px; color: #fff; }
+        .status.connected { background-color: #28a745; }
+        .status.disconnected { background-color: #dc3545; }
+        .status.error { background-color: #ffc107; }
+        .metrics { display: flex; gap: 20px; margin-top: 10px; }
+        .metric { background-color: #e9ecef; padding: 10px; border-radius: 5px; }
+        #alerts-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        #alerts-table th, #alerts-table td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        #alerts-table th { background-color: #dc3545; color: white; }
+        #alerts-table tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Painel de Alertas - Notification Service</h1>
+            <div id="kafka-status" class="status disconnected">DISCONNECTED</div>
+        </div>
+        <div class="metrics">
+            <div class="metric">
+                <strong>Alertas Recebidos:</strong> <span id="alert-count">0</span>
+            </div>
+        </div>
+        <h2>Histórico de Alertas</h2>
+        <table id="alerts-table">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Produto</th>
+                    <th>Estoque Atual</th>
+                    <th>Mensagem</th>
+                    <th>Severidade</th>
+                </tr>
+            </thead>
+            <tbody id="alerts-body">
+                <!-- Alertas serão inseridos aqui -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/script.js"></script>
+</body>
+</html>
